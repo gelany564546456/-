@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درس دراسات - الصف الثاني الإعدادي</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="lesson-container">
+
+  <!-- عنوان الدرس -->
+  <h2 class="lesson-header">🌍 مادة الدراسات – الصف الثاني الإعدادي</h2>
+
+  <!-- الفيديو المحلي -->
+  <div class="lesson-video mb-4">
+    <h5>🎬 فيديو الشرح</h5>
+    <video width="100%" height="400" controls>
+      <source src="دراسات/دراسات تانيه اعدادي 2026 الترم التاني - شرح الدرس الاول دراسات تانيه اعدادي - مستر محمود قطب.mp4" type="video/mp4">
+      متصفحك لا يدعم تشغيل الفيديو.
+    </video>
+  </div>
+
+  <!-- PDF -->
+  <div class="lesson-pdf mb-4">
+    <h5>📄 ملف الدرس PDF</h5>
+    <iframe src="دراسات/كتاب الوزارة دراسات اجتماعية تانية اعدادي الترم الاول 2026.pdf" frameborder="0" style="height:500px;"></iframe>
+  </div>
+
+  <!-- أسئلة صح/خطأ -->
+  <div class="quiz mb-4">
+    <h5>❓ أسئلة الدرس</h5>
+
+    <div class="mb-2">
+      <label>1. نهر النيل هو أطول نهر في مصر؟</label><br>
+      <button class="btn btn-success btn-sm" onclick="checkAnswer(this,true)">صح</button>
+      <button class="btn btn-danger btn-sm" onclick="checkAnswer(this,false)">خطأ</button>
+      <span class="ms-2 fw-bold"></span>
+    </div>
+
+    <div class="mb-2">
+      <label>2. مصر دولة تقع في قارة أفريقيا فقط؟</label><br>
+      <button class="btn btn-success btn-sm" onclick="checkAnswer(this,true)">صح</button>
+      <button class="btn btn-danger btn-sm" onclick="checkAnswer(this,false)">خطأ</button>
+      <span class="ms-2 fw-bold"></span>
+    </div>
+
+    <div class="mb-2">
+      <label>3. القاهرة هي عاصمة مصر منذ القرن العشرين فقط؟</label><br>
+      <button class="btn btn-success btn-sm" onclick="checkAnswer(this,true)">صح</button>
+      <button class="btn btn-danger btn-sm" onclick="checkAnswer(this,false)">خطأ</button>
+      <span class="ms-2 fw-bold"></span>
+    </div>
+
+  </div>
+
+  <!-- زر AI خارجي -->
+  <div class="ai-box">
+    <button class="btn btn-info btn-lg" onclick="window.open('https://chat.openai.com/', '_blank')">💡 اسأل الذكاء الاصطناعي</button>
+  </div>
+
+</div>
+
+<script>
+function checkAnswer(button,userAnswer){
+  const span = button.parentElement.querySelector('span');
+  const questionText = button.parentElement.querySelector('label').innerText;
+  let correctAnswer;
+
+  if(questionText.includes("نهر النيل")) correctAnswer = true;
+  if(questionText.includes("قارة أفريقيا فقط")) correctAnswer = false;
+  if(questionText.includes("القاهرة هي عاصمة")) correctAnswer = true;
+
+  if(userAnswer === correctAnswer){
+    span.innerText="✅ صح";
+    span.style.color="green";
+  } else {
+    span.innerText="❌ غلط";
+    span.style.color="red";
+  }
+}
+</script>
+
+</body>
+</html>
